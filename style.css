@@ -2,8 +2,8 @@
 
 :root {
     color-scheme: dark;
-    font-family: "DM Sans", "Noto Sans JP", sans-serif;
-    background: #10172a;
+    font-family: "DM Mono", "Noto Sans JP", monospace;
+    background: #151a34;
     color: #f4f4f8;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -17,9 +17,7 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    background:
-        radial-gradient(ellipse at 50% 40%, rgba(52, 70, 116, 0.18), transparent 58%),
-        #10172a;
+    background: #151a34;
 }
 
 button,
@@ -44,7 +42,7 @@ kbd {
 
 .topbar {
     height: 82px;
-    border-bottom: 1px solid rgba(226, 232, 255, 0.09);
+    border-bottom: 2px solid #333a5d;
 }
 
 .brand {
@@ -63,11 +61,12 @@ kbd {
     width: 29px;
     height: 29px;
     place-items: center;
-    border-radius: 9px;
-    background: #a6f06a;
-    color: #18251a;
+    border-radius: 0;
+    background: #f8df91;
+    color: #29233d;
     font-size: 15px;
     letter-spacing: 0;
+    box-shadow: 3px 3px #d65b69;
 }
 
 .topbar-note,
@@ -92,7 +91,7 @@ kbd {
 
 .eyebrow {
     margin: 0 0 9px;
-    color: #a6f06a;
+    color: #f8df91;
     font-family: "DM Mono", monospace;
     font-size: 10px;
     letter-spacing: 0.16em;
@@ -119,10 +118,10 @@ h1 {
 
 .game-frame {
     overflow: hidden;
-    border: 1px solid rgba(226, 232, 255, 0.13);
-    border-radius: 14px;
-    background: #151d33;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+    border: 3px solid #d5cda6;
+    border-radius: 0;
+    background: #151a34;
+    box-shadow: 8px 8px 0 #0c1024;
 }
 
 .hud {
@@ -131,7 +130,7 @@ h1 {
     align-items: center;
     gap: 23px;
     padding: 0 18px;
-    border-bottom: 1px solid rgba(226, 232, 255, 0.09);
+    border-bottom: 2px solid #333a5d;
 }
 
 .hud-item {
@@ -163,10 +162,10 @@ h1 {
 kbd {
     min-width: 21px;
     padding: 3px 5px;
-    border: 1px solid rgba(226, 232, 255, 0.16);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #e4e6f0;
+    border: 2px solid #626b8a;
+    border-radius: 0;
+    background: #202744;
+    color: #f2e7c4;
     font-family: "DM Mono", monospace;
     font-size: 10px;
     text-align: center;
@@ -179,7 +178,7 @@ kbd {
 .canvas-wrap {
     position: relative;
     overflow: hidden;
-    background: #8bd1e7;
+    background: #1b294d;
 }
 
 canvas {
@@ -187,6 +186,8 @@ canvas {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
 .game-overlay {
@@ -195,8 +196,7 @@ canvas {
     display: grid;
     place-items: center;
     padding: 20px;
-    background: rgba(12, 19, 37, 0.32);
-    backdrop-filter: blur(3px);
+    background: rgba(12, 16, 36, 0.55);
 }
 
 .game-overlay[hidden] {
@@ -206,11 +206,11 @@ canvas {
 .overlay-card {
     width: min(390px, 100%);
     padding: 30px 32px 28px;
-    border: 1px solid rgba(232, 237, 255, 0.18);
-    border-radius: 14px;
-    background: rgba(20, 28, 49, 0.94);
+    border: 3px solid #d5cda6;
+    border-radius: 0;
+    background: #252a49;
     text-align: center;
-    box-shadow: 0 18px 50px rgba(10, 17, 35, 0.25);
+    box-shadow: 6px 6px 0 #d65b69;
 }
 
 .overlay-icon {
@@ -219,11 +219,15 @@ canvas {
     height: 46px;
     place-items: center;
     margin-bottom: 17px;
-    border: 1px solid rgba(166, 240, 106, 0.25);
-    border-radius: 14px;
-    background: rgba(166, 240, 106, 0.1);
-    color: #b6f985;
+    border: 2px solid #f8df91;
+    border-radius: 0;
+    background: #35395f;
+    color: #f8df91;
     font-size: 23px;
+}
+
+.overlay-card .eyebrow {
+    color: #f8df91;
 }
 
 .overlay-card h2 {
@@ -246,24 +250,25 @@ canvas {
     justify-content: center;
     gap: 13px;
     padding: 0 21px;
-    border: 0;
-    border-radius: 8px;
-    background: #a6f06a;
-    color: #18251a;
+    border: 2px solid #e3dc9c;
+    border-radius: 0;
+    background: #9bc66b;
+    color: #1c263d;
     cursor: pointer;
     font-size: 12px;
     font-weight: 800;
-    transition: background 150ms ease, transform 150ms ease;
+    box-shadow: 4px 4px 0 #11172e;
+    transition: background 100ms steps(2), transform 100ms steps(2);
 }
 
 .overlay-card button:hover {
     transform: translateY(-2px);
-    background: #bcff82;
+    background: #bfd986;
 }
 
 .overlay-card button:focus-visible,
 .brand:focus-visible {
-    outline: 2px solid #fff;
+    outline: 3px dashed #f8df91;
     outline-offset: 4px;
 }
 
@@ -277,7 +282,7 @@ canvas {
 
 .footer {
     min-height: 58px;
-    border-top: 1px solid rgba(226, 232, 255, 0.09);
+    border-top: 2px solid #333a5d;
     font-size: 10px;
 }
 
@@ -314,7 +319,7 @@ canvas {
     }
 
     .game-frame {
-        border-radius: 10px;
+        border-radius: 0;
     }
 
     .hud {
