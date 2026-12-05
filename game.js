@@ -75,9 +75,9 @@ function showOverlay(kind) {
     overlay.hidden = false;
     if (kind === "ready") {
         overlayIcon.textContent = "✦";
-        overlayEyebrow.textContent = "YOUR ADVENTURE STARTS HERE";
-        overlayTitle.textContent = "冒険に出発しよう";
-        overlayMessage.textContent = "足場を飛び越えて、きらめくコインを集めよう。";
+        overlayEyebrow.textContent = "NEON CITY // NIGHT RUN";
+        overlayTitle.textContent = "夜の街へ出発しよう";
+        overlayMessage.textContent = "ネオン街を駆け抜けて、エネルギーコインを集めよう。";
         startButton.innerHTML = 'ゲームスタート <span aria-hidden="true">→</span>';
     } else if (kind === "won") {
         overlayIcon.textContent = "★";
@@ -177,67 +177,68 @@ function update(delta) {
 
 function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
-    sky.addColorStop(0, "#111b38");
-    sky.addColorStop(0.58, "#293c64");
-    sky.addColorStop(1, "#806087");
+    sky.addColorStop(0, "#080b1c");
+    sky.addColorStop(0.62, "#12132d");
+    sky.addColorStop(1, "#28143d");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    for (let i = 0; i < 38; i += 1) {
+    const cityGlow = ctx.createLinearGradient(0, 270, 0, 500);
+    cityGlow.addColorStop(0, "rgba(8, 11, 28, 0)");
+    cityGlow.addColorStop(1, "rgba(37, 26, 73, 0.75)");
+    ctx.fillStyle = cityGlow;
+    ctx.fillRect(0, 270, WIDTH, 230);
+
+    for (let i = 0; i < 28; i += 1) {
         const x = ((i * 127 + 43 - cameraX * 0.035) % WIDTH + WIDTH) % WIDTH;
-        const y = 24 + ((i * 71 + 19) % 205);
-        const radius = i % 5 === 0 ? 1.8 : 1;
-        ctx.fillStyle = i % 4 === 0 ? "rgba(179, 231, 255, 0.9)" : "rgba(231, 237, 255, 0.65)";
+        const y = 20 + ((i * 71 + 19) % 190);
+        const radius = i % 6 === 0 ? 1.5 : 0.8;
+        ctx.fillStyle = i % 4 === 0 ? "rgba(75, 235, 255, 0.75)" : "rgba(229, 219, 255, 0.48)";
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);
         ctx.fill();
     }
 
-    const moonGlow = ctx.createRadialGradient(790, 94, 10, 790, 94, 100);
-    moonGlow.addColorStop(0, "rgba(255, 222, 173, 0.34)");
-    moonGlow.addColorStop(1, "rgba(255, 222, 173, 0)");
-    ctx.fillStyle = moonGlow;
-    ctx.fillRect(690, 0, 200, 194);
-
-    ctx.fillStyle = "#ffe6b5";
-    ctx.beginPath();
-    ctx.arc(790, 94, 25, 0, Math.PI * 2);
-    ctx.fill();
-
-    drawClouds(0.18, "#a8c6e8", 0.18);
-    drawHills(0.28, "#35466e", 400, 90);
-    drawHills(0.48, "#253757", 435, 115);
+    drawSkyline(0.12, 510, 92, 245, "#11162d", "#ff3cc7");
+    drawSkyline(0.28, 490, 118, 175, "#19182f", "#35eaff");
 }
 
-function drawClouds(speed, color, alpha) {
-    ctx.fillStyle = color;
-    ctx.globalAlpha = alpha;
-    for (let i = 0; i < 10; i += 1) {
-        const baseX = i * 210 - cameraX * speed;
-        const x = ((baseX % (WIDTH + 260)) + WIDTH + 260) % (WIDTH + 260) - 100;
-        const y = 76 + (i % 3) * 53;
-        ctx.beginPath();
-        ctx.ellipse(x, y, 34, 13, 0, 0, Math.PI * 2);
-        ctx.ellipse(x + 25, y - 9, 24, 17, 0, 0, Math.PI * 2);
-        ctx.ellipse(x + 49, y, 32, 12, 0, 0, Math.PI * 2);
-        ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-}
+function drawSkyline(speed, baseY, cellWidth, maxHeight, color, accent) {
+    const offset = (cameraX * speed) % cellWidth;
+    const firstBuilding = Math.floor(cameraX * speed / cellWidth);
+    const visibleBuildings = Math.ceil(WIDTH / cellWidth) + 2;
 
-function drawHills(speed, color, y, height) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, HEIGHT);
-    for (let x = -160; x <= WIDTH + 200; x += 160) {
-        const worldX = x + cameraX * speed;
-        const localX = x - (cameraX * speed % 160);
-        const peakY = y - ((Math.floor(worldX / 160) % 2 + 2) % 2) * 32;
-        ctx.quadraticCurveTo(localX + 80, peakY - height, localX + 160, peakY);
+    for (let i = -1; i < visibleBuildings; i += 1) {
+        const seed = Math.abs((firstBuilding + i) * 73 + 19);
+        const x = i * cellWidth - offset;
+        const width = cellWidth * (0.62 + (seed % 22) / 100);
+        const height = 55 + (seed * 7) % maxHeight;
+        const top = baseY - height;
+
+        ctx.fillStyle = color;
+        ctx.fillRect(x, top, width, height);
+        ctx.fillStyle = seed % 3 === 0 ? accent : "#292142";
+        ctx.fillRect(x + width * 0.25, top - 7, width * 0.5, 7);
+
+        for (let windowY = top + 14, row = 0; windowY < baseY - 10; windowY += 18, row += 1) {
+            for (let windowX = x + 9, column = 0; windowX < x + width - 7; windowX += 15, column += 1) {
+                if ((seed + row * 3 + column * 5) % 4 === 0) continue;
+                ctx.fillStyle = (seed + row + column) % 5 === 0
+                    ? "rgba(255, 60, 199, 0.72)"
+                    : "rgba(53, 234, 255, 0.58)";
+                ctx.fillRect(windowX, windowY, 4, 7);
+            }
+        }
+
+        if (seed % 4 === 0) {
+            ctx.save();
+            ctx.shadowColor = accent;
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = accent;
+            ctx.fillRect(x + width - 3, top + 12, 2, Math.min(42, height - 15));
+            ctx.restore();
+        }
     }
-    ctx.lineTo(WIDTH, HEIGHT);
-    ctx.closePath();
-    ctx.fill();
 }
 
 function drawPlatforms() {
@@ -245,20 +246,25 @@ function drawPlatforms() {
         const x = platform.x - cameraX;
         if (x + platform.w < -10 || x > WIDTH + 10) continue;
 
+        ctx.save();
         const surface = ctx.createLinearGradient(x, platform.y, x, platform.y + platform.h);
-        surface.addColorStop(0, platform.h > 30 ? "#29466a" : "#315579");
-        surface.addColorStop(1, "#1c2c4a");
+        surface.addColorStop(0, platform.h > 30 ? "#172542" : "#202344");
+        surface.addColorStop(1, "#0b1022");
         ctx.fillStyle = surface;
         ctx.fillRect(x, platform.y, platform.w, platform.h);
-        ctx.fillStyle = "#62e2c4";
-        ctx.fillRect(x, platform.y, platform.w, 5);
-        ctx.fillStyle = "rgba(145, 245, 220, 0.24)";
-        ctx.fillRect(x, platform.y + 5, platform.w, 2);
-        ctx.fillStyle = "rgba(8, 18, 38, 0.42)";
+        ctx.shadowColor = "#35eaff";
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#35eaff";
+        ctx.fillRect(x, platform.y, platform.w, 3);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(255, 60, 199, 0.78)";
+        ctx.fillRect(x + platform.w - 3, platform.y + 3, 3, Math.min(platform.h - 3, 18));
+        ctx.fillStyle = "rgba(133, 163, 220, 0.24)";
         for (let tileX = x + 12; tileX < x + platform.w; tileX += 32) {
             ctx.fillRect(tileX, platform.y + 19, 3, 3);
             if (platform.h > 30) ctx.fillRect(tileX + 12, platform.y + 44, 3, 3);
         }
+        ctx.restore();
     }
 }
 
@@ -279,17 +285,31 @@ function drawCoins(time) {
 
 function drawGoal() {
     const x = 3490 - cameraX;
-    ctx.fillStyle = "#dce9ff";
-    ctx.fillRect(x, 355, 5, 121);
-    ctx.fillStyle = "#ff718f";
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(x + 5, 358);
-    ctx.lineTo(x + 47, 372);
-    ctx.lineTo(x + 5, 389);
+    ctx.moveTo(x + 6, 476);
+    ctx.lineTo(x + 6, 386);
+    ctx.quadraticCurveTo(x + 6, 364, x + 28, 364);
+    ctx.lineTo(x + 44, 364);
+    ctx.quadraticCurveTo(x + 66, 364, x + 66, 386);
+    ctx.lineTo(x + 66, 476);
     ctx.closePath();
+    const portal = ctx.createLinearGradient(x, 364, x + 66, 476);
+    portal.addColorStop(0, "rgba(255, 60, 199, 0.24)");
+    portal.addColorStop(1, "rgba(53, 234, 255, 0.12)");
+    ctx.fillStyle = portal;
     ctx.fill();
-    ctx.fillStyle = "#62e2c4";
-    ctx.fillRect(x - 8, 472, 21, 4);
+    ctx.shadowColor = "#ff3cc7";
+    ctx.shadowBlur = 14;
+    ctx.strokeStyle = "#ff3cc7";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.shadowColor = "#35eaff";
+    ctx.shadowBlur = 10;
+    ctx.strokeStyle = "#35eaff";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
 }
 
 function drawPlayer() {
@@ -297,29 +317,32 @@ function drawPlayer() {
     const y = player.y;
     const stride = player.grounded && Math.abs(player.vx) > 0 ? Math.sin(performance.now() / 65) * 2 : 0;
 
-    ctx.fillStyle = "rgba(7, 13, 30, 0.42)";
+    ctx.fillStyle = "rgba(4, 6, 18, 0.62)";
     ctx.beginPath();
     ctx.ellipse(x + player.w / 2, y + player.h + 3, 15, 4, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#17233e";
+    ctx.fillStyle = "#090d20";
     ctx.fillRect(x + 4, y + 28 + stride, 8, 12 - stride);
     ctx.fillRect(x + 17, y + 28 - stride, 8, 12 + stride);
-    ctx.fillStyle = "#3e83bd";
+    ctx.fillStyle = "#242044";
     ctx.fillRect(x + 4, y + 8, 21, 23);
-    ctx.fillStyle = "#f1b58b";
-    ctx.fillRect(x + 8, y + 14, 14, 13);
-    ctx.fillStyle = "#182744";
+    ctx.fillStyle = "#ff3cc7";
+    ctx.fillRect(x + 4, y + 9, 3, 18);
+    ctx.fillStyle = "#16152e";
     ctx.fillRect(x + 1, y + 2, 26, 11);
-    ctx.fillStyle = "#62e2c4";
-    ctx.fillRect(x + 1, y + 9, 26, 3);
-    ctx.fillStyle = "#ffbd68";
-    ctx.fillRect(x + 3, y + 26, 22, 4);
-    ctx.fillStyle = "#17233e";
-    const eyeX = player.facing > 0 ? x + 19 : x + 8;
-    ctx.fillRect(eyeX, y + 17, 3, 3);
-    ctx.fillStyle = "#8fffe1";
-    ctx.fillRect(x + 5, y + 31, 6, 2);
-    ctx.fillRect(x + 18, y + 31, 6, 2);
+    ctx.save();
+    ctx.shadowColor = "#35eaff";
+    ctx.shadowBlur = 9;
+    ctx.fillStyle = "#35eaff";
+    ctx.fillRect(x + 3, y + 12, 22, 5);
+    ctx.restore();
+    ctx.fillStyle = "#c8ffff";
+    ctx.fillRect(x + (player.facing > 0 ? 17 : 7), y + 13, 5, 2);
+    ctx.fillStyle = "#ff3cc7";
+    ctx.fillRect(x + 3, y + 26, 22, 3);
+    ctx.fillStyle = "#35eaff";
+    ctx.fillRect(x + 5, y + 32, 6, 2);
+    ctx.fillRect(x + 18, y + 32, 6, 2);
 }
 
 function draw(time) {
