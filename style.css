@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap");
+
+:root {
+    color-scheme: dark;
+    font-family: "DM Sans", "Noto Sans JP", sans-serif;
+    background: #10172a;
+    color: #f4f4f8;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(52, 70, 116, 0.18), transparent 58%),
+        #10172a;
+}
+
+button,
+kbd {
+    font: inherit;
+}
+
+.page {
+    width: min(1120px, calc(100% - 48px));
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar {
+    height: 82px;
+    border-bottom: 1px solid rgba(226, 232, 255, 0.09);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f5f6ff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 9px;
+    background: #a6f06a;
+    color: #18251a;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.topbar-note,
+.footer {
+    color: #939ab0;
+    font-size: 12px;
+}
+
+.game-section {
+    width: 100%;
+    margin: auto 0;
+    padding: 46px 0 42px;
+}
+
+.game-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    margin: 0 0 9px;
+    color: #a6f06a;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.game-description {
+    margin: 0 0 5px;
+    color: #a3a9bc;
+    font-size: 13px;
+}
+
+.game-frame {
+    overflow: hidden;
+    border: 1px solid rgba(226, 232, 255, 0.13);
+    border-radius: 14px;
+    background: #151d33;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.hud {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    gap: 23px;
+    padding: 0 18px;
+    border-bottom: 1px solid rgba(226, 232, 255, 0.09);
+}
+
+.hud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #f2f3fa;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hud-item:first-child > span:first-child {
+    color: #ffd76b;
+}
+
+.heart {
+    color: #ff8194;
+}
+
+.hud-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: #a3a9bc;
+    font-size: 11px;
+}
+
+kbd {
+    min-width: 21px;
+    padding: 3px 5px;
+    border: 1px solid rgba(226, 232, 255, 0.16);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #e4e6f0;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    text-align: center;
+}
+
+.hint-divider {
+    margin: 0 2px;
+}
+
+.canvas-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #8bd1e7;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 19, 37, 0.32);
+    backdrop-filter: blur(3px);
+}
+
+.game-overlay[hidden] {
+    display: none;
+}
+
+.overlay-card {
+    width: min(390px, 100%);
+    padding: 30px 32px 28px;
+    border: 1px solid rgba(232, 237, 255, 0.18);
+    border-radius: 14px;
+    background: rgba(20, 28, 49, 0.94);
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(10, 17, 35, 0.25);
+}
+
+.overlay-icon {
+    display: inline-grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    margin-bottom: 17px;
+    border: 1px solid rgba(166, 240, 106, 0.25);
+    border-radius: 14px;
+    background: rgba(166, 240, 106, 0.1);
+    color: #b6f985;
+    font-size: 23px;
+}
+
+.overlay-card h2 {
+    margin: 0 0 9px;
+    font-size: 23px;
+    letter-spacing: 0.02em;
+}
+
+.overlay-card > p:not(.eyebrow) {
+    margin-bottom: 22px;
+    color: #aeb4c6;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.overlay-card button {
+    display: inline-flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 0 21px;
+    border: 0;
+    border-radius: 8px;
+    background: #a6f06a;
+    color: #18251a;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.overlay-card button:hover {
+    transform: translateY(-2px);
+    background: #bcff82;
+}
+
+.overlay-card button:focus-visible,
+.brand:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.mobile-hint {
+    display: none;
+    margin: 12px 0 0;
+    color: #a3a9bc;
+    font-size: 11px;
+    text-align: center;
+}
+
+.footer {
+    min-height: 58px;
+    border-top: 1px solid rgba(226, 232, 255, 0.09);
+    font-size: 10px;
+}
+
+.footer span:last-child {
+    font-family: "DM Mono", monospace;
+    letter-spacing: 0.13em;
+}
+
+@media (max-width: 640px) {
+    .page {
+        width: min(100% - 28px, 560px);
+    }
+
+    .topbar {
+        height: 64px;
+    }
+
+    .topbar-note {
+        font-size: 10px;
+    }
+
+    .game-section {
+        padding: 30px 0;
+    }
+
+    .game-heading {
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .game-description {
+        margin-top: 7px;
+        font-size: 12px;
+    }
+
+    .game-frame {
+        border-radius: 10px;
+    }
+
+    .hud {
+        min-height: 44px;
+        gap: 13px;
+        padding: 0 11px;
+    }
+
+    .hud-hint {
+        gap: 3px;
+        font-size: 9px;
+    }
+
+    kbd {
+        min-width: 18px;
+        padding: 2px 3px;
+        font-size: 9px;
+    }
+
+    .hint-divider {
+        margin: 0;
+    }
+
+    .overlay-card {
+        padding: 18px 15px;
+    }
+
+    .overlay-icon {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 9px;
+        font-size: 18px;
+    }
+
+    .overlay-card .eyebrow {
+        margin-bottom: 6px;
+        font-size: 8px;
+    }
+
+    .overlay-card h2 {
+        font-size: 18px;
+    }
+
+    .overlay-card > p:not(.eyebrow) {
+        margin-bottom: 13px;
+        font-size: 10px;
+    }
+
+    .overlay-card button {
+        min-height: 38px;
+        font-size: 11px;
+    }
+
+    .mobile-hint {
+        display: block;
+    }
+
+    .footer {
+        min-height: 50px;
+        font-size: 9px;
+    }
+}
